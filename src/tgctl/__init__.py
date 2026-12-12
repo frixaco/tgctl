@@ -6,19 +6,20 @@ import os
 import sys
 from pathlib import Path
 
+from dotenv import find_dotenv, load_dotenv
 from telethon import TelegramClient, functions, types, utils
+
+load_dotenv(find_dotenv(usecwd=True))
 
 SESSION = Path(os.environ.get("TGCTL_SESSION", Path.home() / ".config/tgctl/tgctl"))
 
 
 def client() -> TelegramClient:
-    try:
-        api_id = int(os.environ["TG_API_ID"])
-        api_hash = os.environ["TG_API_HASH"]
-    except KeyError as missing:
-        sys.exit(f"Set {missing.args[0]} (get it at https://my.telegram.org/apps)")
+    api_id, api_hash = os.environ.get("TG_API_ID"), os.environ.get("TG_API_HASH")
+    if not (api_id and api_hash):
+        sys.exit("Set TG_API_ID and TG_API_HASH in .env (get them at https://my.telegram.org/apps)")
     SESSION.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    return TelegramClient(str(SESSION), api_id, api_hash)
+    return TelegramClient(str(SESSION), int(api_id), api_hash)
 
 
 def kind(entity) -> str:

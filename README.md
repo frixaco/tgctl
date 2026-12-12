@@ -4,11 +4,11 @@ Manage your Telegram chats and folders from the command line. It uses [Telethon]
 
 ## Setup
 
-1. Create an app at https://my.telegram.org/apps and copy its `api_id` and `api_hash`.
-2. Install and log in:
+1. Create an app at https://my.telegram.org/apps.
+2. Copy `.env.example` to `.env` and set `TG_API_ID` and `TG_API_HASH` from that app. tgctl reads `.env` from the current directory or a parent. Git ignores `.env`.
+3. Install and log in:
 
 ```sh
-export TG_API_ID=123456 TG_API_HASH=abcdef...
 uv sync
 uv run tgctl login   # asks for your phone number and the code Telegram sends
 ```

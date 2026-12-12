@@ -20,8 +20,11 @@ The session is saved to `~/.config/tgctl/tgctl.session` (set `TGCTL_SESSION` to 
 ```sh
 uv run tgctl chats daryo                      # find a chat: id, type, title, @username
 uv run tgctl folders                          # list folders
+uv run tgctl export                           # write every chat with tags to exports/chats.csv
 uv run tgctl folder-create News --chat @daryo # create a folder with chats
 uv run tgctl folder-add News --chat "Kun.uz"  # add chats to a folder
 ```
+
+`export` tags each chat with its type (`saved`, `private`, `bot`, `group`, `supergroup`, `channel`, `forum`), `contact`/`non-contact`/`deleted`, `public`/`private-link`, `owner`/`admin`, `archived`, `pinned`, `muted`, `unread`, last activity (`active-30d`, `active-1y`, `stale-1y+`), and `folder:<name>`. Git ignores `exports/`.
 
 `--chat` takes an `@username`, a chat ID from `tgctl chats`, or an exact chat title. Repeat it to pass more chats.
